@@ -1,7 +1,27 @@
 import {describe, it, expect} from 'vitest';
 import Barista from './Barista.js';
 
+// '아아 하나 주세요' => 주문지 => 재료준비 => 아아
+// 손님 => 카운터 => 주문현황 => 총괄매니저(커피메니저, 우유메니저) => 손님
+
 describe('Cafe', () => {
+    describe('카운터', () => {
+        it('에스프레소를 주문하면 주문목록에 에스프레소가 추가된다.', () => {
+            const 주문 = '에스프레소';
+            const 주문목록 = Barista.주문받기(주문);
+
+            expect(주문목록).toEqual([주문])
+        })
+
+        it('받은 주문목록을 총괄매니저에게 전달하면 주문한 음료가 나온다', async () => {
+            const 주문 = '에스프레소';
+            Barista.주문받기(주문);
+            const 확인 = await Barista.주문전달하기();
+
+            expect(확인).toBe(주문);
+        });
+    })
+
     describe('커피매니저', () => {
         it('커피를 내리면 샷 2개가 나온다.', () => {
             const 원두 = true;
@@ -36,6 +56,7 @@ describe('Cafe', () => {
     })
 
     describe('총괄매니저', () => {
+
         it('샷 1잔을 에스프레소 잔에 옮기면, 에스프레소 한잔이 나온다.', () => {
             const 원두 = true;
             const 투샷 = Barista.커피내리기(원두);
@@ -123,7 +144,7 @@ describe('Cafe', () => {
 
             expect(아이스티).toBe('아이스티');
         })
-        
+
         it('얼음 150g, 물 150ml, 아이스티원액 100ml, 샷 1개를 유리잔에 옮기면 아샷추 1잔이 나온다.', () => {
             const 얼음 = 150;
             const 물 = 150;
